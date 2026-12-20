@@ -22,7 +22,7 @@
 
 ### 🧠 Local AI, Edge Inference & Open Benchmarks (under [`@kleinbem`](https://github.com/kleinbem))
 
-Core local-inference engines, benchmarks, and Mesh-LLM tooling maintained under Martin's personal account alongside upstream contributions to **[Mesh-LLM](https://github.com/Mesh-LLM/mesh-llm)**, **[Skippy](https://github.com/Mesh-LLM/skippy)**, **[llama.cpp](https://github.com/ggml-org/llama.cpp)**, and **[NixOS/nixpkgs](https://github.com/NixOS/nixpkgs)**:
+Core local-inference engines, benchmarks, and Mesh-LLM tooling maintained under Martin's personal account as a maintainer of **[Mesh-LLM](https://github.com/Mesh-LLM/mesh-llm)** and **[NixOS/nixpkgs](https://github.com/NixOS/nixpkgs)** packages, alongside upstream contributions to **[Skippy](https://github.com/Mesh-LLM/skippy)** and **[llama.cpp](https://github.com/ggml-org/llama.cpp)**:
 
 | Project | Tech Stack | Highlights |
 | :--- | :--- | :--- |
