@@ -26,11 +26,11 @@ Core local-inference engines, benchmarks, and Mesh-LLM tooling maintained under 
 
 | Project | Tech Stack | Highlights |
 | :--- | :--- | :--- |
-| **[`layerstream-plugin`](https://github.com/kleinbem/layerstream-plugin)** | Rust · C++ · CUDA · Vulkan · Metal | **Out-of-core GGUF layer-streaming engine & Mesh-LLM v3 plugin** on stock `llama.cpp` (dense & sparse MoE with TinyLFU cache, 0 MB idle VRAM, Python/Node bindings; [Blog Post](https://www.kleinbem.dev/blog/layerstream-orin-nano-benchmarks) · [130-run Orin Nano Space](https://huggingface.co/spaces/kleinbem/layerstream-benchmarks)). |
-| **[`mesh-distill-plugin`](https://github.com/kleinbem/mesh-distill-plugin)** | Rust · Mesh-LLM v3 · QLoRA/DPO · SQLite | **Idle-GPU MoA distillation engine & `model-trainer.v1` plugin.** Deterministic 3-fixture SQLite/jq execution verifier and Go/No-Go promotion gate (`2%` → `36%` on 8 GB Jetson Orin Nano; [Blog Post](https://www.kleinbem.dev/blog/mesh-distill-plugin-orin-nano) · [HF Model](https://huggingface.co/kleinbem/Qwen3-4B-MoA-Distill-GGUF) · [Dataset](https://huggingface.co/datasets/kleinbem/mesh-moa-distill-v0)). |
-| **[`hf-bench`](https://github.com/kleinbem/hf-bench)** | Nix · Python · Svelte 5 | **Reproducible edge quantization & power telemetry.** `imatrix` quantization, exact FP16 KL-divergence, and Jetson Orin Nano INA3221 `J/tok` measurements ([Edge Pareto Space](https://huggingface.co/spaces/kleinbem/edge-llm-pareto)). |
+| **[`layerstream-plugin`](https://github.com/kleinbem/layerstream-plugin)** | Rust · C++ · CUDA · Vulkan · Metal | **Out-of-core GGUF layer-streaming engine & Mesh-LLM v3 plugin** on stock `llama.cpp` — unlocks 8 GB GPUs for 14B–32B dense & 30B MoE open-weight models with 0 MB idle VRAM and `J/tok` power telemetry ([Blog Post](https://www.kleinbem.dev/blog/layerstream-orin-nano-benchmarks) · [Orin Nano Benchmark Space](https://huggingface.co/spaces/kleinbem/layerstream-benchmarks)). |
+| **[`mesh-distill-plugin`](https://github.com/kleinbem/mesh-distill-plugin)** | Rust · Mesh-LLM v3 · QLoRA/DPO · SQLite | **Idle-GPU post-training & MoA distillation plugin (`model-trainer.v1`).** Instant `SIGKILL` VRAM preemption, deterministic SQLite/jq execution verifier, and Go/No-Go anti-regression gate ([Blog Post](https://www.kleinbem.dev/blog/mesh-distill-plugin-orin-nano) · [HF Model](https://huggingface.co/kleinbem/Qwen3-4B-MoA-Distill-GGUF) · [Dataset](https://huggingface.co/datasets/kleinbem/mesh-moa-distill-v0)). |
+| **[`hf-bench`](https://github.com/kleinbem/hf-bench)** | Nix · Python · Svelte 5 | **Reproducible edge quantization & `J/tok` electricity-cost telemetry.** `imatrix` quantization, exact FP16 KL-divergence, and Jetson Orin Nano INA3221 power measurements ([Edge Pareto Space](https://huggingface.co/spaces/kleinbem/edge-llm-pareto)). |
 | **[`asr-to-tool-bench`](https://github.com/kleinbem/asr-to-tool-bench)** | Python · Nix · OpenAI API | **Open voice-to-tool benchmark.** 36 paired clean vs. noisy Whisper/`buzz` ASR scenarios measuring local LLM tool-calling reliability ([HF Space](https://huggingface.co/spaces/kleinbem/asr-to-tool-bench)). |
-| **[`mesh-dev-plugin`](https://github.com/kleinbem/mesh-dev-plugin)** | Rust · Mesh-LLM v3 | **Zero-GPU Mesh-LLM test & fault-injection harness** (`< 5 MB` RSS) with live observation and OpenAI exchange inspection. |
+| **[`mesh-dev-plugin`](https://github.com/kleinbem/mesh-dev-plugin)** | Rust · Mesh-LLM v3 | **Zero-GPU Mesh-LLM resilience & fault-injection harness** (`< 5 MB` RSS) with live observation and OpenAI exchange inspection. |
 | **[`meet-cue`](https://github.com/kleinbem/meet-cue)** | Rust · PipeWire · Whisper · Mesh-LLM | **100% local Linux meeting copilot.** Dual-channel PipeWire capture, CPU Whisper STT, and streaming Mesh-LLM cues. |
 
 ---
@@ -45,6 +45,7 @@ Core local-inference engines, benchmarks, and Mesh-LLM tooling maintained under 
 | **[`attic-ui`](https://github.com/kleinbem-dev/attic-ui)** | SvelteKit · TypeScript · Tailwind | **Modern web interface & store inspector for Attic.** Next-generation management portal for self-hosted Nix binary caches. |
 | **[`nix-gantry`](https://github.com/kleinbem-dev/nix-gantry)** | NixOS · systemd-nspawn · Bash | **Zero-eval atomic container deployment.** Builds containers once in CI; target hosts fetch manifests and swap them atomically without local evaluation. |
 | **[`nix-detour`](https://github.com/kleinbem-dev/nix-detour)** | Nix · Svelte · Nixpkgs | **Surgical Nixpkgs package detention.** Safely hold back broken packages from `nixos-unstable` or inject open PR fixes until upstream merges. |
+| **[`nix-surveyor`](https://github.com/kleinbem-dev/nix-surveyor)** | Python · Nix · NixOS | **NixOS flake architecture & blast-radius mapper.** Generates option indexes, import maps, exact module reverse dependencies, change-impact reports, and convention lints. |
 | **[`foyer`](https://github.com/kleinbem-dev/foyer)** | SvelteKit · Tailwind · NixOS | **Next-gen homelab portal & service launchpad.** Lightweight, reactive application dashboard for multi-node self-hosted platforms. |
 
 ---
@@ -55,7 +56,7 @@ Core local-inference engines, benchmarks, and Mesh-LLM tooling maintained under 
 flowchart TD
     subgraph AI["🤖 Local AI, Edge Inference & Agents"]
         L["layerstream-plugin<br/><i>Out-of-core GGUF engine</i>"]
-        M["mesh-distill-plugin<br/><i>Idle-GPU MoA distillation</i>"]
+        M["mesh-distill-plugin<br/><i>Idle-GPU post-training</i>"]
         C["cadre<br/><i>Local compute agents</i>"]
         R["revue<br/><i>AI PR review engine</i>"]
         S["coderabbit-steward<br/><i>Review coverage & scheduler</i>"]
@@ -64,6 +65,7 @@ flowchart TD
     subgraph Platform["⚡ Platform & Delivery"]
         G["nix-gantry<br/><i>Atomic container swap</i>"]
         D["nix-detour<br/><i>Upstream package safety</i>"]
+        V["nix-surveyor<br/><i>Flake blast-radius mapper</i>"]
         A["attic-ui<br/><i>Binary cache management</i>"]
     end
 
